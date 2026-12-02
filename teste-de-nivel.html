@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de nível</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,700..900,100&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly teacher, warm and playful, like her Instagram posts
+   IDEA: a stack of quiz cards from @wdymteacher's carousel
+   PICTURE: the question card itself, big, with a navy offset shadow
+   COLOUR and TYPE: lilac dotted ground, cream cards, navy ink, yellow + pink highlights; Fraunces soft + DM Sans
+   LAYOUT: one calm column, max 620px, progress strip on top */
+:root{color-scheme:light;--bg:#f6e6f4;--dot:#ecd8eb;--ink:#1f2a5c;--cream:#fffdf7;--yel:#f9ef7d;--pink:#ebb3e6;--grey:#6b708c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.7px) 0 0/28px 28px;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 60px}
+.tag{display:inline-block;background:var(--cream);border:2.5px solid var(--ink);border-radius:99px;padding:5px 16px;font-weight:700;font-size:13px;letter-spacing:.06em}
+h1,h2,.big{font-family:"Fraunces",serif;font-variation-settings:"SOFT" 100,"opsz" 9;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,10vw,60px);color:var(--yel);-webkit-text-stroke:2px var(--ink);text-shadow:4px 5px 0 var(--ink);margin:22px 0 8px;paint-order:stroke fill}
+h1 .p{color:var(--pink)}
+.card{background:var(--cream);border:3px solid var(--ink);border-radius:26px;box-shadow:9px 9px 0 var(--ink);padding:clamp(20px,5vw,32px);margin-top:26px}
+.lead{font-size:18px;margin:14px 0 0}
+ul.chk{list-style:none;padding:0;margin:14px 0 0}
+ul.chk li{padding:6px 0 6px 30px;position:relative}
+ul.chk li::before{content:"✦";position:absolute;left:4px;color:var(--ink);font-weight:700}
+label.f{display:block;font-weight:700;margin:20px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 26px;font:700 18px "DM Sans",sans-serif;color:var(--ink);background:var(--yel);border:3px solid var(--ink);border-radius:99px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.pk{background:var(--pink)}.btn.cr{background:var(--cream)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:14px;border:2.5px solid var(--ink);border-radius:99px;background:var(--cream);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.q{font-size:clamp(21px,5.4vw,25px);font-weight:700;line-height:1.35;margin:4px 0 0}
+.q .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--ink);background:var(--yel);height:1.1em;vertical-align:-3px;border-radius:4px}
+.read{background:#fff;border:2px dashed var(--ink);border-radius:18px;padding:14px 18px;font-size:16px;margin:0 0 16px}
+.read b{display:block;font-family:"Fraunces",serif;font-size:18px;margin-bottom:4px}
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{text-align:left;font:500 18px "DM Sans",sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:13px 18px;min-height:52px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.opt:hover{background:#fff9d6}
+.opt.sel{background:var(--yel)}
+.opt.idk{background:transparent;box-shadow:none;border-style:dashed;color:var(--grey);font-size:16px}
+.small{font-size:14px;color:var(--grey);margin-top:16px}
+.lvl{display:inline-block;font-family:"Fraunces",serif;font-weight:900;font-size:clamp(56px,16vw,88px);line-height:1;background:var(--pink);border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:10px 26px 16px;margin:10px 0 18px}
+.big{font-size:clamp(30px,8vw,42px)}
+.turmas{display:grid;gap:14px;margin-top:16px}
+.t{display:flex;align-items:center;gap:14px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px}
+.t .em{font-size:38px;line-height:1}
+.t b{font-family:"Fraunces",serif;font-size:24px;display:block;line-height:1.1}
+.t span{font-size:15px}
+.t em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.parts div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px;text-align:center;font-size:13px}
+.parts strong{display:block;font-family:"Fraunces",serif;font-size:20px}
+.parts .no{opacity:.45}
+.hide{display:none}
+.fade{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.bar i{transition:none}}
+@media(max-width:420px){.t em{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">WDYM, TEACHER? ✦ TURMAS 2027</span>
+
+  <section id="intro" class="fade">
+    <h1>qual é o seu <span class="p">nível?</span></h1>
+    <div class="card">
+      <p class="lead" style="margin-top:0">Oi! Eu sou a <b>teacher Maria</b>. Esse teste mostra o seu nível de inglês e qual turma de 2027 combina com você.</p>
+      <ul class="chk">
+        <li>até 40 perguntas de gramática, vocabulário e leitura</li>
+        <li>leva uns 10 a 15 minutos</li>
+        <li>começa fácil e vai ficando mais difícil; se ficar difícil demais, o teste para sozinho</li>
+        <li>não chuta! Se não souber, toque em "não sei", assim o resultado fica certinho</li>
+      </ul>
+      <label class="f" for="nome">Como você se chama?</label>
+      <input id="nome" type="text" autocomplete="given-name" placeholder="seu nome">
+      <div class="row"><button class="btn" id="go">começar o teste →</button></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="card">
+      <div class="top"><span class="tag" id="part">parte 1 de 4</span><span class="small" style="margin:0" id="count"></span></div>
+      <div class="bar"><i id="prog" style="width:0"></i></div>
+      <div id="qbox" style="margin-top:22px"></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide"></section>
+</main>
+
+<script>
+{
+const FORM='https://docs.google.com/forms/d/1qS2vEHEx2EGN9Yh_yWHYAr3rH4QmlMyL4RdVWC1TRKw/viewform';
+const INSTA='https://www.instagram.com/wdymteacher/';
+const READ1={t:'A new start',x:'Last year, Ana moved from Recife to Chicago for work. She had studied English for years, but on her first day at the office she could barely understand her coworkers. "Everyone spoke so fast, and they used expressions I had never seen in a book," she says. Instead of giving up, Ana started watching TV shows without subtitles and joined a weekly conversation group. Six months later, she gave her first presentation in English.'};
+const READ2={t:'Home or office?',x:'Remote work was once seen as a perk reserved for a lucky few. Today, many companies treat it as the norm, yet the debate is far from settled. Supporters argue that employees save hours of commuting and tend to be more productive. Critics, on the other hand, point out that spontaneous conversations, the kind that spark new ideas, rarely happen on video calls. Some companies have landed on a compromise: two or three days at the office and the rest at home.'};
+// [pergunta, resposta certa, erradas..., texto de leitura opcional]
+const B=[
+ {lv:'A1',q:[
+  ['___ name is Maria.','My',['I','Me','Mine']],
+  ['She ___ from Brazil.','is',['are','am','be']],
+  ['___ you like coffee?','Do',['Does','Are','Is']],
+  ['There ___ two cats in my apartment.','are',['is','be','has']],
+  ['He ___ TV every night.','watches',['watch','watching','is watch']],
+  ['I have ___ apple and a banana in my bag.','an',['a','one of','any']],
+  ['My birthday is ___ July.','in',['on','at','to']],
+  ['What\'s the opposite of "cheap"?','expensive',['small','easy','new']],
+  ['A: Where\'s Sagwa? B: She\'s ___ the sofa.','on',['at','to','of']],
+  ['I ___ like horror movies.',"don't",["doesn't",'not','no']]]},
+ {lv:'A2',q:[
+  ['I ___ to the beach last weekend.','went',['go','goed','was go']],
+  ['___ you see the game yesterday?','Did',['Do','Were','Was']],
+  ['My sister is ___ than me.','taller',['more tall','tallest','the taller']],
+  ["We're ___ visit my grandma tomorrow.",'going to',['go to','will to','going']],
+  ['How ___ water do you drink a day?','much',['many','lot','more']],
+  ["I can't talk right now. I ___ dinner.",'am cooking',['cook','cooks','cooked']],
+  ['This is the ___ restaurant in town.','best',['better','most good','goodest']],
+  ["You ___ wear a uniform at my school. It's a rule.",'have to',['has to','must to','should to']],
+  ['Can you ___ me your pen? I forgot mine.','lend',['borrow','rent','give back']],
+  ['Have you ever ___ sushi?','eaten',['ate','eat','eating']]]},
+ {lv:'B1',q:[
+  ["I've lived here ___ 2019.",'since',['for','ago','during']],
+  ['If it rains tomorrow, we ___ at home.','will stay',['would stayed','stayed','are stay']],
+  ['This book ___ in 1997.','was written',['wrote','has write','is writing']],
+  ['She asked me where ___.','I lived',['did I live','do I live','I am live']],
+  ["I'm not used to ___ up so early.",'getting',['get','got','gets']],
+  ['While I ___, my phone rang.','was showering',['showered','am showering','shower']],
+  ["He's the guy ___ car was stolen.",'whose',['who','which',"who's"]],
+  ['"We ran out of milk." This means:',"We don't have any milk left.",['We bought a lot of milk.','We spilled the milk.','We went out to buy milk.']],
+  ['Why did Ana have problems at first?','People spoke fast and used expressions she didn\'t know.',['She had never studied English.',"Her coworkers didn't like her.","She didn't have a job yet."],READ1],
+  ['What did Ana NOT do?','She took a grammar course.',['She watched TV shows.','She joined a conversation group.','She gave a presentation.'],READ1]]},
+ {lv:'B2',q:[
+  ['If I had known about the party, I ___.','would have gone',['would go','will go','had gone']],
+  ['I wish I ___ more time to travel.','had',['have','would have','am having']],
+  ['By the time we got there, the movie ___.','had already started',['already started','has already started','was already start']],
+  ['She ___ be at home. Her car is in the driveway.','must',["can't",'should','has to']],
+  ["I'd rather you ___ smoke in here.","didn't",["don't","won't",'not']],
+  ['He denied ___ the money.','taking',['to take','take','that take']],
+  ['"The meeting was called off." This means it was:','canceled',['started','moved earlier','recorded']],
+  ["I'm really looking forward ___ you.",'to seeing',['to see','for seeing','seeing']],
+  ['According to the text, what is a disadvantage of remote work?','Fewer spontaneous conversations.',['Longer commutes.','Lower salaries.','More meetings.'],READ2],
+  ['"Landed on a compromise" means the companies:','found a middle-ground solution.',['had a big argument.','closed their offices.','hired more people.'],READ2]]}
+];
+const LV={
+ A1:{n:'iniciante',d:'Você está começando (ou recomeçando) do zero. Perfeito: a gente monta a base com calma e você já sai falando frases desde a primeira aula.',t:[['🦈','Sharks','seg e qua · 20h','2x por semana'],['🐱','Kittens','qua · 12h30','1x por semana']]},
+ A2:{n:'básico',d:'Você já viu o básico. Agora é hora de juntar as peças e começar a montar frases sozinho(a), sobre a sua vida e o seu dia a dia.',t:[['🐰','Bunnies','seg e qua · 18h','2x por semana'],['⭐','Starfish','qua · 19h','1x por semana']]},
+ B1:{n:'pré-intermediário',d:'Você já se vira bem no básico! O foco agora é destravar a fala e ganhar confiança pra conversar de verdade.',t:[['🦁','Lions','ter e qui · 19h','2x por semana'],['🐯','Tigers','qui · 18h','1x por semana']]},
+ B2:{n:'intermediário',d:'Você já conversa! Agora é ganhar fluência, vocabulário e segurança pra falar de qualquer assunto.',t:[['🦊','Foxes','qui · 20h','1x por semana'],['🦉','Owls','seg · 19h','1x por semana']]}
+};
+const PASS=6, $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let name='', bi=0, qi=0, score=[0,0,0,0], done=[false,false,false,false], busy=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const total=()=>B.reduce((s,b)=>s+b.q.length,0);
+const answered=()=>B.slice(0,bi).reduce((s,b)=>s+b.q.length,0)+qi;
+
+function show(){
+  const [q,ok,wr,rd]=B[bi].q[qi];
+  $('part').textContent=`parte ${bi+1} de 4`;
+  $('count').textContent=`pergunta ${answered()+1}`;
+  $('prog').style.width=(answered()/total()*100)+'%';
+  const qh=esc(q).replace('___','<span class="gap"></span>');
+  const opts=shuffle([ok,...wr]);
+  $('qbox').innerHTML=`<div class="fade">${rd?`<div class="read"><b>${esc(rd.t)}</b>${esc(rd.x)}</div>`:''}<p class="q">${qh}</p><div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}<button class="opt idk" data-v="">não sei</button></div></div>`;
+  busy=false;
+}
+function pick(btn){
+  if(busy)return; busy=true; btn.classList.add('sel');
+  if(btn.dataset.v===B[bi].q[qi][1]) score[bi]++;
+  setTimeout(next,260);
+}
+function next(){
+  qi++;
+  if(qi<B[bi].q.length) return show();
+  done[bi]=true;
+  if(score[bi]<PASS||bi===B.length-1) return result();
+  bi++; qi=0; show();
+}
+function result(){
+  // nível = o bloco em que a pessoa não passou; passou em tudo com folga = acima do B2
+  let lvl=B[bi].lv, above=false;
+  if(bi===3&&score[3]>=8) above=true;
+  else if(bi===3&&score[3]>=PASS) lvl='B2';
+  $('quiz').classList.add('hide');
+  const r=$('result'); r.classList.remove('hide'); r.classList.add('fade');
+  const hi=name?`${esc(name)}, o`:'O';
+  const parts=B.map((b,i)=>`<div class="${done[i]?'':'no'}">${b.lv}<strong>${done[i]?score[i]+'/10':'–'}</strong></div>`).join('');
+  if(above){
+    r.innerHTML=`<h1>uau, <span class="p">parabéns!</span></h1><div class="card"><p class="lead" style="margin-top:0">${hi} seu nível está <b>acima do B2</b>! As turmas em grupo vão até o intermediário, então o ideal pra você é <b>aula individual</b>, focada no que você precisa.</p><div class="parts">${parts}</div><div class="row"><a class="btn pk" href="${INSTA}" target="_blank" rel="noopener">me chama na DM →</a></div><p class="small">Manda um print desta tela na DM do <b>@wdymteacher</b> que eu te conto os horários livres.</p></div>`;
+    return;
+  }
+  const L=LV[lvl];
+  r.innerHTML=`<h1>o seu <span class="p">nível é</span></h1><div class="card"><div class="lvl">${lvl}</div><h2 class="big">${L.n}</h2><p class="lead">${name?esc(name)+', '+L.d.charAt(0).toLowerCase()+L.d.slice(1):L.d}</p><div class="parts">${parts}</div></div>
+  <div class="card"><h2 class="big">as suas turmas</h2><div class="turmas">${L.t.map(t=>`<div class="t"><span class="em">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span></div><em>${t[3]}</em></div>`).join('')}</div>
+  <ul class="chk"><li>até 4 alunos por turma, aulas de 60 min</li><li>1x por semana: R$ 200/mês ✦ 2x por semana: R$ 350/mês</li><li>material incluso, caderno no Google Docs e Save Sagwa liberado</li></ul>
+  <div class="row"><a class="btn" href="${FORM}" target="_blank" rel="noopener">quero me inscrever →</a><a class="btn cr" href="${INSTA}" target="_blank" rel="noopener">tirar dúvida na DM</a></div>
+  <p class="small">Matrículas até <b>12/12</b>. Tira um print desta tela e manda na DM do <b>@wdymteacher</b>! O teste vê gramática, vocabulário e leitura; a parte da conversa a gente ajusta junto na primeira aula.</p></div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('go').addEventListener('click',()=>{name=$('nome').value.trim().slice(0,40);$('intro').classList.add('hide');$('quiz').classList.remove('hide');show();window.scrollTo({top:0})});
+$('nome').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('qbox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b)});
+}
+</script>
+</body>
+</html>
