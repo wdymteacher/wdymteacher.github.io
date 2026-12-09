@@ -226,6 +226,21 @@ body.playing #rname{display:none}
   <div id="map">
     <h1 class="logo fat">Save Sagwa! 📌</h1>
     <p class="sub">Maria and Sagwa are in trouble! Read the sentence and <b>pull the right pin</b> to save them. Wrong pin = more trouble! 😱</p>
+<!-- faixa matrículas 2027 (some sozinha depois de 12/12) -->
+<style>
+.mat27{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:720px;margin:14px auto;padding:12px 16px;box-sizing:border-box;width:calc(100% - 24px);background:#fffdf7;border:2.5px solid #1f2a5c;border-radius:16px;box-shadow:4px 4px 0 #1f2a5c;color:#1f2a5c;text-decoration:none;font-family:'DM Sans',system-ui,sans-serif;text-align:left}
+.mat27:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #1f2a5c}
+.mat27 .t{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.25rem;line-height:1.2;margin:0}
+.mat27 .t span{background:#ebb3e6;padding:0 6px;border-radius:6px}
+.mat27 .s{font-size:.9rem;margin:2px 0 0;opacity:.85}
+.mat27 .b{background:#ebb3e6;border:2px solid #1f2a5c;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem;box-shadow:2px 2px 0 #1f2a5c;white-space:nowrap}
+</style>
+<a class="mat27" id="mat27" href="/matriculas/">
+  <div><p class="t">Matrículas <span>2027</span> abertas</p><p class="s">Aulas com a teacher Maria · turmas de até 4 alunos · até 12/12</p></div>
+  <span class="b">Quero me inscrever →</span>
+</a>
+<script>if(Date.now()>=Date.parse('2026-12-13T00:00:00-03:00')){var m=document.getElementById('mat27');if(m)m.remove();}</script>
+
     <div id="tip"><button class="x" id="tipx" aria-label="Close">×</button><div id="tipb"></div></div>
     <p class="prog" id="prog"></p>
     <div id="daily"></div>
